@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MC Requirements</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #101820, #182c3a);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        .download-card {
+            display: block;
+            text-decoration: none;
+            color: white;
+            background: #1f3545;
+            border: 1px solid #315267;
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin: 15px 0;
+            transition: 0.25s;
+        }
+
+        .download-card:hover {
+            transform: translateY(-4px);
+            background: #28465a;
+            border-color: #4ca3d8;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .download-card strong {
+            display: block;
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .download-card span {
+            font-size: 13px;
+            color: #b9c8d2;
+        }
+
+        .password {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(255, 193, 7, 0.12);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            border-radius: 12px;
+            text-align: center;
+            color: #ffd76a;
+        }
+
+        .password-code {
+            display: inline-block;
+            direction: ltr;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 5px 10px;
+            border-radius: 6px;
+            margin: 0 5px;
+            font-family: monospace;
+            color: white;
+            user-select: all;
+        }
+
+        .copy-btn {
+            border: none;
+            border-radius: 7px;
+            padding: 7px 12px;
+            background: #4ca3d8;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #65b8e8;
+            transform: scale(1.04);
+        }
+
+        .source {
+            text-align: center;
+            margin-top: 25px;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .source a {
+            color: #58b7ff;
+            text-decoration: none;
+        }
+
+        .source a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .password-code {
+                margin: 8px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="card">
+
+            <h1>⛏️ سایت دانلود نیازمندی‌های Minecraft Java</h1>
+
+            <!-- لینک فایل اول را اینجا قرار بده -->
+            <a class="download-card"
+               href="https://dl.yasdl.com/2026/Software/Java.SE.Runtime.Environment.8.Update.503.x64_YasDL.com.rar?a"
+               download>
+                <strong>☕ Java SE Runtime Environment 8 Update 503 x64</strong>
+                <span>برای دانلود Java کلیک کنید</span>
+            </a>
+
+            <!-- لینک فایل دوم را اینجا قرار بده -->
+            <a class="download-card"
+               href="https://dl.yasdl.com/2018/Software/Microsoft.NET.Framework.4.7.2.x86.x64_YasDL.com.rar?a3r"
+               download>
+                <strong>🧩 Microsoft .NET Framework 4.7.2 x64</strong>
+                <span>برای دانلود .NET Framework کلیک کنید</span>
+            </a>
+
+            <div class="password">
+                🔐 رمز فایل‌ها:
+
+                <span class="password-code" id="password">
+                    www.yasdl.com
+                </span>
+
+                <button class="copy-btn" onclick="copyPassword()">
+                    📋 کپی
+                </button>
+            </div>
+
+            <p class="source">
+                منبع لینک‌ها:
+                <a href="https://www.yasdl.com">yasdl.com</a>
+            </p>
+
+        </div>
+    </div>
+
+    <script>
+        function copyPassword() {
+            const password = "www.yasdl.com";
+
+            navigator.clipboard.writeText(password).then(() => {
+                const button = document.querySelector(".copy-btn");
+
+                button.textContent = "✅ کپی شد!";
+
+                setTimeout(() => {
+                    button.textContent = "📋 کپی";
+                }, 1500);
+            });
+        }
+    </script>
+
+</body>
+</html>
